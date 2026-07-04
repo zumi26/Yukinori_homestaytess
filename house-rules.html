@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>House Rules — Yukinori Homestay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF5EE;
+    --blush-top:#F1D9CE;
+    --blush-mid:#E7C3B4;
+    --walnut:#4A392C;
+    --walnut-soft:#6E5A48;
+    --walnut-line:rgba(74,57,44,0.18);
+    --sage:#7C8B67;
+    --ok:#7C8B67;
+    --no:#B5674F;
+    --pill:#EFD6C9;
+    --pill-border:#4A392C;
+    --shadow:0 6px 18px rgba(74,57,44,0.10);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Jost',sans-serif;
+    background:repeating-linear-gradient(100deg,#EDE4D8 0px,#EDE4D8 2px,#E6DACB 2px,#E6DACB 4px,#EFE7DA 4px,#EFE7DA 7px);
+    color:var(--walnut);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+  }
+  .phone{
+    width:100%;
+    max-width:430px;
+    min-height:100vh;
+    background:var(--cream);
+    box-shadow:0 0 60px rgba(0,0,0,0.12);
+  }
+
+  .topbar{
+    background:linear-gradient(180deg, var(--blush-top) 0%, var(--blush-mid) 100%);
+    border-radius:0 0 36px 36px;
+    padding:22px 22px 30px;
+    position:relative;
+  }
+  .back{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    text-decoration:none;
+    color:var(--walnut);
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:0.5px;
+    transition:transform .15s ease, opacity .15s ease;
+  }
+  .back:active{ transform:translateX(-3px); opacity:0.7; }
+  .back svg{ width:16px; height:16px; stroke:var(--walnut); stroke-width:2; fill:none; }
+
+  .page-title{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:600;
+    font-size:28px;
+    text-align:center;
+    letter-spacing:2px;
+    margin:14px 0 2px;
+  }
+  .page-sub{
+    text-align:center;
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:15px;
+    color:var(--walnut-soft);
+    margin:0;
+  }
+
+  .content{ padding:28px 22px 50px; }
+
+  .info-row{
+    display:flex;
+    justify-content:space-between;
+    background:var(--pill);
+    border:1.5px solid var(--pill-border);
+    border-radius:18px;
+    padding:14px 18px;
+    margin-bottom:22px;
+  }
+  .info-item{ text-align:center; flex:1; }
+  .info-item .label{ font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--walnut-soft); }
+  .info-item .value{ font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:600; }
+  .info-divider{ width:1px; background:var(--walnut-line); margin:0 10px; }
+
+  .section-label{
+    font-family:'Cormorant Garamond',serif;
+    font-size:19px;
+    font-weight:600;
+    letter-spacing:1px;
+    margin:26px 0 12px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .section-label::before{
+    content:"";
+    width:18px; height:2px;
+    background:var(--walnut);
+    display:inline-block;
+  }
+
+  .rule{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    background:#fff;
+    border:1px solid var(--walnut-line);
+    border-radius:16px;
+    padding:13px 16px;
+    margin-bottom:10px;
+    font-size:14.5px;
+    line-height:1.45;
+  }
+  .rule .dot{
+    flex:0 0 auto;
+    width:26px; height:26px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    margin-top:1px;
+  }
+  .rule.allowed .dot{ background:rgba(124,139,103,0.15); }
+  .rule.allowed .dot svg{ stroke:var(--ok); }
+  .rule.forbidden .dot{ background:rgba(181,103,79,0.15); }
+  .rule.forbidden .dot svg{ stroke:var(--no); }
+  .rule .dot svg{ width:14px; height:14px; fill:none; stroke-width:2.6; stroke-linecap:round; }
+
+  footer{
+    text-align:center;
+    padding:6px 0 34px;
+    font-size:12px;
+    color:var(--walnut-soft);
+  }
+  footer b{ color:var(--walnut); }
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <div class="topbar">
+    <a class="back" href="index.html">
+      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      Kembali
+    </a>
+    <p class="page-title">House Rules</p>
+    <p class="page-sub">— Peraturan Villa —</p>
+  </div>
+
+  <div class="content">
+
+    <div class="info-row">
+      <div class="info-item">
+        <div class="label">Check-in</div>
+        <div class="value">13.00</div>
+      </div>
+      <div class="info-divider"></div>
+      <div class="info-item">
+        <div class="label">Check-out</div>
+        <div class="value">12.00</div>
+      </div>
+      <div class="info-divider"></div>
+      <div class="info-item">
+        <div class="label">Maks. Tamu</div>
+        <div class="value">15</div>
+      </div>
+    </div>
+
+    <div class="section-label">Diperbolehkan</div>
+
+    <div class="rule allowed">
+      <span class="dot"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+      <span>Membawa anak-anak, villa ramah keluarga.</span>
+    </div>
+    <div class="rule allowed">
+      <span class="dot"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+      <span>Menggunakan dapur dan peralatan masak yang tersedia.</span>
+    </div>
+    <div class="rule allowed">
+      <span class="dot"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+      <span>Parkir kendaraan roda dua & roda empat di area yang disediakan.</span>
+    </div>
+    <div class="rule allowed">
+      <span class="dot"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+      <span>Late check-out bisa diatur, tanyakan dulu via WhatsApp.</span>
+    </div>
+
+    <div class="section-label">Tidak Diperbolehkan</div>
+
+    <div class="rule forbidden">
+      <span class="dot"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+      <span>Merokok di dalam ruangan (tersedia area khusus merokok di luar).</span>
+    </div>
+    <div class="rule forbidden">
+      <span class="dot"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+      <span>Membawa hewan peliharaan.</span>
+    </div>
+    <div class="rule forbidden">
+      <span class="dot"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+      <span>Menginap di luar jumlah maksimal.</span>
+    </div>
+    <div class="rule forbidden">
+      <span class="dot"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+      <span>Membuat kebisingan berlebih setelah pukul 01.00.</span>
+    </div>
+    <div class="rule forbidden">
+      <span class="dot"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+      <span>Menggunakan alas kaki di dalam rumah.</span>
+    </div>
+
+  </div>
+
+  <footer>Yukinori Homestay</footer>
+
+</div>
+</body>
+</html>
